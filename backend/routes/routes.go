@@ -16,5 +16,10 @@ func Setup() *gin.Engine {
 	// semua alamat di bawah ini wajib login.
 	private := api.Group("", middleware.RequireLogin)
 	private.GET("/users", handlers.GetUsers)
+	private.GET("/tasks", handlers.GetTasks)
+	private.GET("/tasks/:id", handlers.GetTask)
+	private.POST("/tasks", handlers.CreateTask)
+	private.PATCH("/tasks/:id", handlers.UpdateTask)
+	private.DELETE("/tasks/:id", handlers.DeleteTask)
 	return router
 }
