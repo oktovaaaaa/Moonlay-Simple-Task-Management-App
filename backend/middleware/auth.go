@@ -9,7 +9,7 @@ import (
 	"tatatugas/services"
 )
 
-// RequireLogin menolak request yang tidak membawa token yang sah.
+// tolak request tanpa token benar
 func RequireLogin(c *gin.Context) {
 	token := strings.TrimPrefix(c.GetHeader("Authorization"), "Bearer ")
 	if services.CheckToken(token) != nil {

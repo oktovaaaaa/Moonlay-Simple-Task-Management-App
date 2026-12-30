@@ -8,7 +8,7 @@ import (
 	"tatatugas/models"
 )
 
-// AddDemoData mengisi akun dan task contoh, hanya kalau tabel users masih kosong.
+// akun untuk demo
 func AddDemoData() error {
 	var count int64
 	if err := DB.Model(&models.User{}).Count(&count).Error; err != nil || count > 0 {
