@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="id" className={jakarta.variable}>
-      <body className="min-h-screen bg-gray-50 font-sans text-ink antialiased">{children}</body>
+      <body className="min-h-screen bg-surface font-sans text-ink antialiased">{children}</body>
     </html>
   );
 }

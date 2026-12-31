@@ -1,6 +1,12 @@
+import { CircleCheck, CircleDashed, CircleDot, Eye, type LucideIcon } from "lucide-react";
+
 export type User = { id: number; name: string; username: string };
 
-export type Status = "todo" | "in_progress" | "done";
+export type Captcha = { id: string; image: string };
+
+export type LoginInput = { username: string; password: string; captcha_id: string; captcha_answer: string };
+
+export type Status = "todo" | "in_progress" | "in_review" | "done";
 
 export type TaskInput = {
   title: string;
@@ -12,8 +18,10 @@ export type TaskInput = {
 
 export type Task = TaskInput & { id: number; assignee: User };
 
-export const statuses: { value: Status; label: string; color: string }[] = [
-  { value: "todo", label: "Todo", color: "bg-gray-400" },
-  { value: "in_progress", label: "In Progress", color: "bg-accent" },
-  { value: "done", label: "Done", color: "bg-primary" },
+// urutannya sama dengan urutan kolom di papan.
+export const statuses: { value: Status; label: string; icon: LucideIcon; color: string }[] = [
+  { value: "todo", label: "Todo", icon: CircleDashed, color: "text-slate-500" },
+  { value: "in_progress", label: "Doing", icon: CircleDot, color: "text-amber-600" },
+  { value: "in_review", label: "In Review", icon: Eye, color: "text-violet-600" },
+  { value: "done", label: "Done", icon: CircleCheck, color: "text-primary" },
 ];

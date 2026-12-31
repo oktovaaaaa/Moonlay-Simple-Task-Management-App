@@ -33,6 +33,7 @@ func AddDemoData() error {
 	tasks := []models.Task{
 		{TaskInput: models.TaskInput{Title: "Desain halaman login", Status: "done", Deadline: today, AssigneeID: users[0].ID}},
 		{TaskInput: models.TaskInput{Title: "Buat API task", Status: "in_progress", Deadline: today, AssigneeID: users[1].ID}},
+		{TaskInput: models.TaskInput{Title: "Susun Postman Collection", Status: "in_review", Deadline: nextWeek, AssigneeID: users[2].ID}},
 		{TaskInput: models.TaskInput{Title: "Tulis README", Status: "todo", Deadline: nextWeek, AssigneeID: users[2].ID}},
 	}
 	return DB.Create(&tasks).Error

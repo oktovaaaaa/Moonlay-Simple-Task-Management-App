@@ -1,5 +1,5 @@
 import { getToken, logout } from "./auth";
-import type { Task, TaskInput, User } from "./types";
+import type { Captcha, LoginInput, Task, TaskInput, User } from "./types";
 
 // semua panggilan ke backend lewat fungsi ini.
 async function request(path: string, method = "GET", body?: object) {
@@ -17,8 +17,8 @@ async function request(path: string, method = "GET", body?: object) {
   return data;
 }
 
-export const login = (username: string, password: string): Promise<{ token: string; user: User }> =>
-  request("/login", "POST", { username, password });
+export const getCaptcha = (): Promise<Captcha> => request("/captcha");
+export const login = (input: LoginInput): Promise<{ token: string; user: User }> => request("/login", "POST", input);
 
 export const getUsers = (): Promise<User[]> => request("/users");
 export const getTasks = (): Promise<Task[]> => request("/tasks");

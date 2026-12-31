@@ -1,24 +1,29 @@
 "use client";
 
-import Image from "next/image";
+import { Plus, Search } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import Avatar from "@/components/Avatar";
+import Sidebar, { type Filter } from "@/components/Sidebar";
 import TaskBoard from "@/components/TaskBoard";
 import TaskForm from "@/components/TaskForm";
 import { deleteTask, getTasks, getUsers, updateTask } from "@/lib/api";
-import { getName, getToken, logout } from "@/lib/auth";
-import type { Task, User } from "@/lib/types";
+import { getUser } from "@/lib/auth";
+import type { Status, Task, User } from "@/lib/types";
 
 export default function HomePage() {
   const router = useRouter();
-  const [tasks, setTasks] = useState<Task[]>();
+  const [me, setMe] = useState<User>();
+  const [tasks, setTasks] = useState<Task[]>([]);
   const [users, setUsers] = useState<User[]>([]);
-  const [form, setForm] = useState<{ task?: Task }>();
+  const [filter, setFilter] = useState<Filter>("all");
+  const [search, setSearch] = useState("");
+  const [form, setForm] = useState<Partial<Task>>();
   const [error, setError] = useState("");
 
   useEffect(() => {
-    if (!getToken()) {
+    const user = getUser();
+    if (!user) {
       router.replace("/login");
       return;
     }
@@ -26,6 +31,7 @@ export default function HomePage() {
       ([tasks, users]) => {
         setTasks(tasks);
         setUsers(users);
+        setMe(user);
       },
       (error) => setError(error.message),
     );
@@ -50,34 +56,53 @@ export default function HomePage() {
     setForm(undefined);
   }
 
-  if (!tasks) return <p className="p-8 text-gray-600">{error || "Memuat..."}</p>;
+  if (!me) return <p className="p-8 text-muted">{error || "Memuat..."}</p>;
+
+  const assigneeID = filter === "mine" ? me.id : filter;
+  const shownTasks = tasks.filter(
+    (task) =>
+      (assigneeID === "all" || task.assignee_id === assigneeID) &&
+      task.title.toLowerCase().includes(search.trim().toLowerCase()),
+  );
+
+  // task baru mengikuti kolom dan anggota tim yang sedang dipilih.
+  function addTask(status: Status) {
+    setForm({ status, assignee_id: assigneeID === "all" ? undefined : assigneeID });
+  }
 
   return (
-    <>
-      <header className="border-b border-gray-200 bg-white">
-        <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-3">
-          <Image src="/logo.svg" alt="TataTugas" width={152} height={32} loading="eager" className="mr-auto" />
-          <Avatar name={getName()} />
-          <span className="hidden text-sm font-medium sm:block">{getName()}</span>
-          <button className="button-text text-gray-600" onClick={logout}>Keluar</button>
-        </div>
-      </header>
+    <div className="lg:flex">
+      <Sidebar tasks={tasks} users={users} me={me} filter={filter} onFilter={setFilter} />
 
-      <main className="mx-auto max-w-6xl space-y-5 px-4 py-6">
-        <div className="flex items-center justify-between gap-4">
-          <div>
-            <h1 className="text-xl font-bold">Papan task</h1>
-            <p className="text-sm text-gray-600">
-              {tasks.filter((task) => task.status === "done").length} dari {tasks.length} task selesai
-            </p>
-          </div>
-          <button className="button" onClick={() => setForm({})}>+ Tambah task</button>
-        </div>
+      <main className="m-3 min-w-0 flex-1 rounded-2xl bg-white">
+        <header className="flex flex-wrap items-center gap-3 border-b border-line px-4 py-4 sm:px-6">
+          <h1 className="mr-auto text-xl font-bold">Papan task</h1>
+          <label className="relative order-1 grow basis-48 sm:order-none sm:grow-0 sm:basis-56">
+            <Search size={16} className="absolute top-1/2 left-3 -translate-y-1/2 text-muted" />
+            <input
+              type="search"
+              aria-label="Cari task"
+              placeholder="Cari task"
+              className="input mt-0 pl-9"
+              value={search}
+              onChange={(event) => setSearch(event.target.value)}
+            />
+          </label>
+          <button className="button" onClick={() => addTask("todo")}>
+            <Plus size={18} /> Tambah task
+          </button>
+          <span title={me.name} className="order-1 sm:order-none">
+            <Avatar user={me} size="size-9 text-sm" />
+          </span>
+        </header>
 
-        {error && <p role="alert" className="rounded-lg bg-red-50 p-3 text-sm text-red-700">{error}</p>}
+        {error && (
+          <p role="alert" className="mx-4 mt-4 rounded-lg bg-red-50 p-3 text-sm text-red-700 sm:mx-6">{error}</p>
+        )}
         <TaskBoard
-          tasks={tasks}
-          onEdit={(task) => setForm({ task })}
+          tasks={shownTasks}
+          onAdd={addTask}
+          onEdit={setForm}
           onDelete={confirmDelete}
           onStatusChange={(task, status) => refreshTasks(updateTask(task.id, { status }))}
         />
@@ -85,7 +110,7 @@ export default function HomePage() {
 
       {form && (
         <TaskForm
-          task={form.task}
+          task={form}
           users={users}
           onClose={closeForm}
           onSaved={() => {
@@ -94,6 +119,6 @@ export default function HomePage() {
           }}
         />
       )}
-    </>
+    </div>
   );
 }

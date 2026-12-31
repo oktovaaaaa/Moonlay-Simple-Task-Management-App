@@ -5,16 +5,16 @@ import Field from "./Field";
 import { createTask, updateTask } from "@/lib/api";
 import { statuses, type Status, type Task, type User } from "@/lib/types";
 
-type Props = { task?: Task; users: User[]; onClose: () => void; onSaved: () => void };
+type Props = { task: Partial<Task>; users: User[]; onClose: () => void; onSaved: () => void };
 
-// form yang sama dipakai untuk tambah dan edit.
+// form yang sama dipakai untuk tambah dan edit, task baru belum punya id.
 export default function TaskForm({ task, users, onClose, onSaved }: Props) {
   const dialog = useRef<HTMLDialogElement>(null);
-  const [title, setTitle] = useState(task?.title ?? "");
-  const [description, setDescription] = useState(task?.description ?? "");
-  const [status, setStatus] = useState<Status>(task?.status ?? "todo");
-  const [deadline, setDeadline] = useState(task?.deadline ?? "");
-  const [assigneeID, setAssigneeID] = useState(task?.assignee_id ?? 0);
+  const [title, setTitle] = useState(task.title ?? "");
+  const [description, setDescription] = useState(task.description ?? "");
+  const [status, setStatus] = useState<Status>(task.status ?? "todo");
+  const [deadline, setDeadline] = useState(task.deadline ?? "");
+  const [assigneeID, setAssigneeID] = useState(task.assignee_id ?? 0);
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -30,7 +30,7 @@ export default function TaskForm({ task, users, onClose, onSaved }: Props) {
     setLoading(true);
     const input = { title: title.trim(), description, status, deadline, assignee_id: assigneeID };
     try {
-      await (task ? updateTask(task.id, input) : createTask(input));
+      await (task.id ? updateTask(task.id, input) : createTask(input));
       onSaved();
     } catch (error) {
       setError((error as Error).message);
@@ -42,17 +42,18 @@ export default function TaskForm({ task, users, onClose, onSaved }: Props) {
     <dialog
       ref={dialog}
       onClose={onClose}
-      aria-label={task ? "Edit task" : "Tambah task"}
+      aria-label={task.id ? "Edit task" : "Tambah task"}
       className="m-auto w-full max-w-lg rounded-2xl p-6 text-ink backdrop:bg-ink/40"
     >
       <form onSubmit={saveTask} noValidate className="space-y-4">
-        <h2 className="text-lg font-bold">{task ? "Edit task" : "Tambah task"}</h2>
+        <h2 className="text-lg font-bold">{task.id ? "Edit task" : "Tambah task"}</h2>
 
-        <Field label="Judul" error={submitted && !title.trim() ? "Judul wajib diisi" : ""}>
-          <input className="input" value={title} maxLength={150} onChange={(event) => setTitle(event.target.value)} />
+        <Field id="title" label="Judul" error={submitted && !title.trim() ? "Judul wajib diisi" : ""}>
+          <input id="title" className="input" value={title} maxLength={150} onChange={(event) => setTitle(event.target.value)} />
         </Field>
-        <Field label="Deskripsi" optional>
+        <Field id="description" label="Deskripsi" optional>
           <textarea
+            id="description"
             className="input"
             rows={3}
             value={description}
@@ -60,15 +61,16 @@ export default function TaskForm({ task, users, onClose, onSaved }: Props) {
           />
         </Field>
         <div className="grid gap-4 sm:grid-cols-2">
-          <Field label="Status">
-            <select className="input" value={status} onChange={(event) => setStatus(event.target.value as Status)}>
+          <Field id="status" label="Status">
+            <select id="status" className="input" value={status} onChange={(event) => setStatus(event.target.value as Status)}>
               {statuses.map(({ value, label }) => (
                 <option key={value} value={value}>{label}</option>
               ))}
             </select>
           </Field>
-          <Field label="Deadline" error={submitted && !deadline ? "Pilih tanggal deadline" : ""}>
+          <Field id="deadline" label="Deadline" error={submitted && !deadline ? "Pilih tanggal deadline" : ""}>
             <input
+              id="deadline"
               className="input"
               type="date"
               value={deadline}
@@ -76,8 +78,8 @@ export default function TaskForm({ task, users, onClose, onSaved }: Props) {
             />
           </Field>
         </div>
-        <Field label="Assignee" error={submitted && !assigneeID ? "Pilih penanggung jawab task" : ""}>
-          <select className="input" value={assigneeID} onChange={(event) => setAssigneeID(Number(event.target.value))}>
+        <Field id="assignee" label="Assignee" error={submitted && !assigneeID ? "Pilih penanggung jawab task" : ""}>
+          <select id="assignee" className="input" value={assigneeID} onChange={(event) => setAssigneeID(Number(event.target.value))}>
             <option value={0} disabled>Pilih user</option>
             {users.map((user) => (
               <option key={user.id} value={user.id}>{user.name}</option>

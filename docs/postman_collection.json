@@ -1,7 +1,7 @@
 {
   "info": {
     "name": "TataTugas API",
-    "description": "API untuk TataTugas, aplikasi task management sederhana.\n\nCara mencoba:\n1. Jalankan backend.\n2. Klik **Send** di request **Login**. Token tersimpan otomatis.\n3. Coba request lainnya dari atas ke bawah.\n\nSetiap request punya contoh response berhasil dan gagal.",
+    "description": "API untuk TataTugas, aplikasi task management sederhana.\n\nCara mencoba:\n1. Jalankan backend.\n2. Klik **Send** di request **Ambil captcha**, lalu lihat angkanya di tab **Visualize**.\n3. Tulis angka itu di `captcha_answer` pada request **Login**, lalu klik **Send**. Token tersimpan otomatis.\n4. Coba request lainnya dari atas ke bawah.\n\nSetiap request punya contoh response berhasil dan gagal.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "auth": {
@@ -26,12 +26,82 @@
     {
       "key": "taskId",
       "value": ""
+    },
+    {
+      "key": "captchaId",
+      "value": ""
     }
   ],
   "item": [
     {
       "name": "Auth",
       "item": [
+        {
+          "name": "Ambil captcha",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+                  "const { id, image } = pm.response.json();",
+                  "pm.collectionVariables.set(\"captchaId\", id);",
+                  "pm.visualizer.set('<img src=\"{{image}}\" alt=\"captcha\">', { image });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/captcha",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "captcha"
+              ]
+            },
+            "description": "Jalankan sebelum login. Buka tab **Visualize** di bagian response untuk melihat gambar 5 angka, lalu tulis angkanya di `captcha_answer` pada request Login. ID-nya tersimpan otomatis ke variabel `captchaId`. Setiap captcha hanya bisa dipakai satu kali."
+          },
+          "response": [
+            {
+              "name": "200 - Berhasil",
+              "originalRequest": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/captcha",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "captcha"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": \"RXCvFJPgwDZ4sGZ0Sp3a\",\n  \"image\": \"data:image/png;base64,iVBORw0KGgo...\"\n}"
+            }
+          ]
+        },
         {
           "name": "Login",
           "event": [
@@ -54,7 +124,7 @@
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"username\": \"oktovaaaaa\",\n  \"password\": \"Oktovalolos123!\"\n}",
+              "raw": "{\n  \"username\": \"oktovaaaaa\",\n  \"password\": \"Oktovalolos123!\",\n  \"captcha_id\": \"{{captchaId}}\",\n  \"captcha_answer\": \"12345\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -70,7 +140,7 @@
                 "login"
               ]
             },
-            "description": "Masuk dengan username dan password. Token tersimpan otomatis ke variabel `token` dan berlaku 24 jam."
+            "description": "Jalankan **Ambil captcha** dulu, lalu ganti `captcha_answer` dengan angka di gambar. Token tersimpan otomatis ke variabel `token` dan berlaku 24 jam."
           },
           "response": [
             {
@@ -83,7 +153,7 @@
                 "header": [],
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"username\": \"oktovaaaaa\",\n  \"password\": \"Oktovalolos123!\"\n}",
+                  "raw": "{\n  \"username\": \"oktovaaaaa\",\n  \"password\": \"Oktovalolos123!\",\n  \"captcha_id\": \"{{captchaId}}\",\n  \"captcha_answer\": \"12345\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -122,7 +192,7 @@
                 "header": [],
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"username\": \"oktovaaaaa\",\n  \"password\": \"inisalahkarenaoktogamungkingaloloshehe\"\n}",
+                  "raw": "{\n  \"username\": \"oktovaaaaa\",\n  \"password\": \"inisalahkarenaoktogamungkingaloloshehe\",\n  \"captcha_id\": \"{{captchaId}}\",\n  \"captcha_answer\": \"12345\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -161,7 +231,7 @@
                 "header": [],
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"username\": \"\",\n  \"password\": \"\"\n}",
+                  "raw": "{\n  \"username\": \"\",\n  \"password\": \"\",\n  \"captcha_id\": \"{{captchaId}}\",\n  \"captcha_answer\": \"\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -188,7 +258,46 @@
                 }
               ],
               "cookie": [],
-              "body": "{\n  \"error\": \"Username dan password wajib diisi\"\n}"
+              "body": "{\n  \"error\": \"Username, password, dan captcha wajib diisi\"\n}"
+            },
+            {
+              "name": "400 - Captcha salah",
+              "originalRequest": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"username\": \"oktovaaaaa\",\n  \"password\": \"Oktovalolos123!\",\n  \"captcha_id\": \"{{captchaId}}\",\n  \"captcha_answer\": \"12345\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/login",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "login"
+                  ]
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"error\": \"Kode captcha salah\"\n}"
             }
           ]
         }
@@ -381,7 +490,7 @@
                 "tasks"
               ]
             },
-            "description": "Semua isian wajib, kecuali `description`. Status: `todo`, `in_progress`, atau `done`. Format deadline: `YYYY-MM-DD`. ID task baru tersimpan otomatis ke variabel `taskId`."
+            "description": "Semua isian wajib, kecuali `description`. Status: `todo`, `in_progress`, `in_review`, atau `done`. Format deadline: `YYYY-MM-DD`. ID task baru tersimpan otomatis ke variabel `taskId`."
           },
           "response": [
             {

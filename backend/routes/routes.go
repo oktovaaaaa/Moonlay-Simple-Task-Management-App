@@ -11,6 +11,7 @@ import (
 func Setup() *gin.Engine {
 	router := gin.Default()
 	api := router.Group("/api")
+	api.GET("/captcha", handlers.GetCaptcha)
 	api.POST("/login", handlers.Login)
 
 	// semua alamat di bawah ini wajib login.
