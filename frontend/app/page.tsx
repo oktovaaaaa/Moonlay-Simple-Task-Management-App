@@ -4,6 +4,7 @@ import { Plus, Search } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import Avatar from "@/components/Avatar";
+import ChatBox from "@/components/ChatBox";
 import Sidebar, { type Filter } from "@/components/Sidebar";
 import TaskBoard from "@/components/TaskBoard";
 import TaskForm from "@/components/TaskForm";
@@ -19,6 +20,7 @@ export default function HomePage() {
   const [filter, setFilter] = useState<Filter>("all");
   const [search, setSearch] = useState("");
   const [form, setForm] = useState<Partial<Task>>();
+  const [chatOpen, setChatOpen] = useState(false);
   const [error, setError] = useState("");
 
   useEffect(() => {
@@ -72,7 +74,14 @@ export default function HomePage() {
 
   return (
     <div className="lg:flex">
-      <Sidebar tasks={tasks} users={users} me={me} filter={filter} onFilter={setFilter} />
+      <Sidebar
+        tasks={tasks}
+        users={users}
+        me={me}
+        filter={filter}
+        onFilter={setFilter}
+        onOpenChat={() => setChatOpen(true)}
+      />
 
       <main className="m-3 min-w-0 flex-1 rounded-2xl bg-white">
         <header className="flex flex-wrap items-center gap-3 border-b border-line px-4 py-4 sm:px-6">
@@ -108,6 +117,7 @@ export default function HomePage() {
         />
       </main>
 
+      <ChatBox open={chatOpen} onClose={() => setChatOpen(false)} />
       {form && (
         <TaskForm
           task={form}

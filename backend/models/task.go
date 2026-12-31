@@ -23,3 +23,12 @@ func (t *Task) AfterFind(*gorm.DB) error {
 	t.Deadline = t.Deadline[:10]
 	return nil
 }
+
+// taskFilter berisi pilihan pencarian, isian yang kosong diabaikan.
+type TaskFilter struct {
+	Status       []string `json:"status"`
+	Title        string   `json:"title"`
+	Assignee     string   `json:"assignee"`
+	DeadlineFrom string   `json:"deadline_from"`
+	DeadlineTo   string   `json:"deadline_to"`
+}

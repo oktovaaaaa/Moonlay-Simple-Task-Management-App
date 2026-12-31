@@ -37,10 +37,14 @@ func CreateToken(userID int) (string, error) {
 	return jwt.NewWithClaims(jwt.SigningMethodHS256, claims).SignedString([]byte(os.Getenv("JWT_SECRET")))
 }
 
-// checkToken memeriksa apakah token asli dan belum kedaluwarsa.
-func CheckToken(token string) error {
-	_, err := jwt.Parse(token, func(*jwt.Token) (any, error) {
+// checkToken memeriksa apakah token asli dan belum kedaluwarsa, lalu mengembalikan ID user.
+func CheckToken(token string) (int, error) {
+	var claims jwt.RegisteredClaims
+	_, err := jwt.ParseWithClaims(token, &claims, func(*jwt.Token) (any, error) {
 		return []byte(os.Getenv("JWT_SECRET")), nil
 	}, jwt.WithValidMethods([]string{"HS256"}), jwt.WithExpirationRequired())
-	return err
+	if err != nil {
+		return 0, err
+	}
+	return strconv.Atoi(claims.Subject)
 }

@@ -22,5 +22,6 @@ func Setup() *gin.Engine {
 	private.POST("/tasks", handlers.CreateTask)
 	private.PATCH("/tasks/:id", handlers.UpdateTask)
 	private.DELETE("/tasks/:id", handlers.DeleteTask)
+	private.POST("/chat", handlers.AskChatbot)
 	return router
 }

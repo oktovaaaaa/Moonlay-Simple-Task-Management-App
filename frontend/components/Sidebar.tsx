@@ -1,17 +1,24 @@
-import { CircleUser, LayoutDashboard, LogOut } from "lucide-react";
+import { CircleUser, LayoutDashboard, LogOut, Sparkles } from "lucide-react";
 import Image from "next/image";
 import type { ReactNode } from "react";
 import Avatar from "./Avatar";
 import { logout } from "@/lib/auth";
 import type { Task, User } from "@/lib/types";
 
-// angka berarti id anggota tim yang dipilih.
+// angka berarti id anggota tim yang dipilih
 export type Filter = "all" | "mine" | number;
 
-type Props = { tasks: Task[]; users: User[]; me: User; filter: Filter; onFilter: (filter: Filter) => void };
+type Props = {
+  tasks: Task[];
+  users: User[];
+  me: User;
+  filter: Filter;
+  onFilter: (filter: Filter) => void;
+  onOpenChat: () => void;
+};
 
-// di hp menjadi baris menu di atas, di laptop menjadi menu samping.
-export default function Sidebar({ tasks, users, me, filter, onFilter }: Props) {
+// di hp menjadi baris menu di atas, di laptop menjadi menu samping
+export default function Sidebar({ tasks, users, me, filter, onFilter, onOpenChat }: Props) {
   const countTasks = (user: User) => tasks.filter((task) => task.assignee_id === user.id).length;
   const itemProps = (value: Filter) => ({ active: filter === value, onClick: () => onFilter(value) });
 
@@ -35,9 +42,14 @@ export default function Sidebar({ tasks, users, me, filter, onFilter }: Props) {
         ))}
       </nav>
 
-      <button className="button-text hover:bg-white/60 lg:mt-auto" onClick={logout}>
-        <LogOut size={18} /> Keluar
-      </button>
+      <div className="flex lg:mt-auto lg:flex-col lg:gap-1">
+        <button className="button-text hover:bg-white/60" onClick={onOpenChat}>
+          <Sparkles size={18} /> Asisten AI
+        </button>
+        <button className="button-text hover:bg-white/60" onClick={logout}>
+          <LogOut size={18} /> <span className="max-sm:sr-only">Keluar</span>
+        </button>
+      </div>
     </aside>
   );
 }

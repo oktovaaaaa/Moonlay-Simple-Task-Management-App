@@ -13,6 +13,29 @@ func GetTasks() ([]models.Task, error) {
 	return tasks, err
 }
 
+// findTasks mencari task untuk chatbot, deadline terdekat di paling atas.
+func FindTasks(filter models.TaskFilter) ([]models.Task, error) {
+	query := database.DB.Joins("Assignee").Order("deadline, tasks.id")
+	if len(filter.Status) > 0 {
+		query = query.Where("status IN ?", filter.Status)
+	}
+	if filter.Title != "" {
+		query = query.Where("title ILIKE ?", "%"+filter.Title+"%")
+	}
+	if filter.Assignee != "" {
+		query = query.Where(`"Assignee".name ILIKE ?`, "%"+filter.Assignee+"%")
+	}
+	if filter.DeadlineFrom != "" {
+		query = query.Where("deadline >= ?", filter.DeadlineFrom)
+	}
+	if filter.DeadlineTo != "" {
+		query = query.Where("deadline <= ?", filter.DeadlineTo)
+	}
+	tasks := []models.Task{}
+	err := query.Find(&tasks).Error
+	return tasks, err
+}
+
 func GetTask(id int) (models.Task, error) {
 	var task models.Task
 	err := database.DB.Preload("Assignee").First(&task, id).Error

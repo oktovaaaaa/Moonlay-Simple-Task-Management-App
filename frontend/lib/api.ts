@@ -26,3 +26,5 @@ export const createTask = (input: TaskInput): Promise<Task> => request("/tasks",
 export const updateTask = (id: number, changes: Partial<TaskInput>): Promise<Task> =>
   request(`/tasks/${id}`, "PATCH", changes);
 export const deleteTask = (id: number): Promise<void> => request(`/tasks/${id}`, "DELETE");
+
+export const askChatbot = (question: string): Promise<{ answer: string }> => request("/chat", "POST", { question });
