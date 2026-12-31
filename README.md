@@ -90,8 +90,8 @@ docs/
 Ambil kodenya:
 
 ```bash
-git clone https://github.com/oktovaaaaa/Simple-Task-Management-App.git
-cd Simple-Task-Management-App
+git clone https://github.com/oktovaaaaa/Moonlay-Simple-Task-Management-App.git
+cd Moonlay-Simple-Task-Management-App
 ```
 
 ## Pengaturan file .env
