@@ -1,7 +1,7 @@
 {
   "info": {
     "name": "TataTugas API",
-    "description": "API untuk TataTugas, aplikasi task management sederhana.\n\nCara mencoba:\n1. Jalankan backend.\n2. Klik **Send** di request **Ambil captcha**, lalu lihat angkanya di tab **Visualize**.\n3. Tulis angka itu di `captcha_answer` pada request **Login**, lalu klik **Send**. Token tersimpan otomatis.\n4. Coba request lainnya dari atas ke bawah.\n\nSetiap request punya contoh response berhasil dan gagal.",
+    "description": "API untuk TataTugas, aplikasi task management sederhana.\n\nCara mencoba:\n1. Jalankan backend.\n2. Klik **Send** di request **Ambil captcha**, lalu lihat angkanya di tab **Visualization**.\n3. Tulis angka itu di `captcha_answer` pada request **Login**, lalu klik **Send**. Token tersimpan otomatis.\n4. Coba request lainnya dari atas ke bawah.\n\nSetiap request punya contoh response berhasil dan gagal.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "auth": {
@@ -67,7 +67,7 @@
                 "captcha"
               ]
             },
-            "description": "Jalankan sebelum login. Buka tab **Visualize** di bagian response untuk melihat gambar 5 angka, lalu tulis angkanya di `captcha_answer` pada request Login. ID-nya tersimpan otomatis ke variabel `captchaId`. Setiap captcha hanya bisa dipakai satu kali."
+            "description": "Jalankan sebelum login. Buka tab **Visualization** di bagian response untuk melihat gambar 5 angka, lalu tulis angkanya di `captcha_answer` pada request Login. ID-nya tersimpan otomatis ke variabel `captchaId`. Setiap captcha hanya bisa dipakai satu kali."
           },
           "response": [
             {
@@ -307,7 +307,7 @@
       "name": "Users",
       "item": [
         {
-          "name": "Daftar user",
+          "name": "Lihat semua user",
           "event": [
             {
               "listen": "test",
@@ -331,7 +331,7 @@
                 "users"
               ]
             },
-            "description": "Daftar semua user untuk dropdown assignee."
+            "description": "Semua user untuk pilihan dropdown assignee."
           },
           "response": [
             {
@@ -451,7 +451,7 @@
                 }
               ],
               "cookie": [],
-              "body": "[\n  {\n    \"id\": 1,\n    \"title\": \"Desain halaman login\",\n    \"description\": \"\",\n    \"status\": \"done\",\n    \"deadline\": \"2026-12-31\",\n    \"assignee_id\": 1,\n    \"assignee\": {\n      \"id\": 1,\n      \"name\": \"Oktova\"\n    }\n  },\n  {\n    \"id\": 2,\n    \"title\": \"Buat API task\",\n    \"description\": \"\",\n    \"status\": \"in_progress\",\n    \"deadline\": \"2026-12-31\",\n    \"assignee_id\": 2,\n    \"assignee\": {\n      \"id\": 2,\n      \"name\": \"Brahmana\"\n    }\n  },\n  {\n    \"id\": 3,\n    \"title\": \"Tulis README\",\n    \"description\": \"\",\n    \"status\": \"todo\",\n    \"deadline\": \"2027-01-07\",\n    \"assignee_id\": 3,\n    \"assignee\": {\n      \"id\": 3,\n      \"name\": \"Kenedi\"\n    }\n  }\n]"
+              "body": "[\n  {\n    \"id\": 1,\n    \"title\": \"Desain halaman login\",\n    \"description\": \"\",\n    \"status\": \"done\",\n    \"deadline\": \"2026-12-31\",\n    \"assignee_id\": 1,\n    \"created_by_id\": 1,\n    \"created_at\": \"2027-01-01T09:00:00.123456+07:00\",\n    \"updated_at\": \"2027-01-01T09:00:00.123456+07:00\",\n    \"assignee\": {\n      \"id\": 1,\n      \"name\": \"Oktova\"\n    },\n    \"created_by\": {\n      \"id\": 1,\n      \"name\": \"Oktova\"\n    }\n  },\n  {\n    \"id\": 2,\n    \"title\": \"Buat API task\",\n    \"description\": \"\",\n    \"status\": \"in_progress\",\n    \"deadline\": \"2026-12-31\",\n    \"assignee_id\": 2,\n    \"created_by_id\": 1,\n    \"created_at\": \"2027-01-01T09:00:00.123456+07:00\",\n    \"updated_at\": \"2027-01-01T09:00:00.123456+07:00\",\n    \"assignee\": {\n      \"id\": 2,\n      \"name\": \"Brahmana\"\n    },\n    \"created_by\": {\n      \"id\": 1,\n      \"name\": \"Oktova\"\n    }\n  },\n  {\n    \"id\": 3,\n    \"title\": \"Tulis README\",\n    \"description\": \"\",\n    \"status\": \"todo\",\n    \"deadline\": \"2027-01-07\",\n    \"assignee_id\": null,\n    \"created_by_id\": 1,\n    \"created_at\": \"2027-01-01T09:00:00.123456+07:00\",\n    \"updated_at\": \"2027-01-01T09:00:00.123456+07:00\",\n    \"assignee\": null,\n    \"created_by\": {\n      \"id\": 1,\n      \"name\": \"Oktova\"\n    }\n  }\n]"
             }
           ]
         },
@@ -490,7 +490,7 @@
                 "tasks"
               ]
             },
-            "description": "Semua isian wajib, kecuali `description`. Status: `todo`, `in_progress`, `in_review`, atau `done`. Format deadline: `YYYY-MM-DD`. ID task baru tersimpan otomatis ke variabel `taskId`."
+            "description": "Semua isian wajib, kecuali `description` dan `assignee_id`. Kalau `assignee_id` kosong atau `null`, task untuk semua user. Pembuat task diambil dari token. Status: `todo`, `in_progress`, `in_review`, atau `done`. Format deadline: `YYYY-MM-DD`. ID task baru tersimpan otomatis ke variabel `taskId`."
           },
           "response": [
             {
@@ -527,7 +527,7 @@
                 }
               ],
               "cookie": [],
-              "body": "{\n  \"id\": 4,\n  \"title\": \"Belajar Postman\",\n  \"description\": \"Latihan\",\n  \"status\": \"todo\",\n  \"deadline\": \"2027-01-05\",\n  \"assignee_id\": 1,\n  \"assignee\": {\n    \"id\": 1,\n    \"name\": \"Oktova\"\n  }\n}"
+              "body": "{\n  \"id\": 4,\n  \"title\": \"Belajar Postman\",\n  \"description\": \"Latihan\",\n  \"status\": \"todo\",\n  \"deadline\": \"2027-01-05\",\n  \"assignee_id\": 1,\n  \"created_by_id\": 1,\n  \"created_at\": \"2027-01-01T09:00:00.123456+07:00\",\n  \"updated_at\": \"2027-01-01T09:00:00.123456+07:00\",\n  \"assignee\": {\n    \"id\": 1,\n    \"name\": \"Oktova\"\n  },\n  \"created_by\": {\n    \"id\": 1,\n    \"name\": \"Oktova\"\n  }\n}"
             },
             {
               "name": "400 - Judul kosong",
@@ -658,7 +658,7 @@
                 }
               ],
               "cookie": [],
-              "body": "{\n  \"id\": 4,\n  \"title\": \"Belajar Postman\",\n  \"description\": \"Latihan\",\n  \"status\": \"todo\",\n  \"deadline\": \"2027-01-05\",\n  \"assignee_id\": 1,\n  \"assignee\": {\n    \"id\": 1,\n    \"name\": \"Oktova\"\n  }\n}"
+              "body": "{\n  \"id\": 4,\n  \"title\": \"Belajar Postman\",\n  \"description\": \"Latihan\",\n  \"status\": \"todo\",\n  \"deadline\": \"2027-01-05\",\n  \"assignee_id\": 1,\n  \"created_by_id\": 1,\n  \"created_at\": \"2027-01-01T09:00:00.123456+07:00\",\n  \"updated_at\": \"2027-01-01T09:00:00.123456+07:00\",\n  \"assignee\": {\n    \"id\": 1,\n    \"name\": \"Oktova\"\n  },\n  \"created_by\": {\n    \"id\": 1,\n    \"name\": \"Oktova\"\n  }\n}"
             },
             {
               "name": "404 - Task tidak ada",
@@ -708,7 +708,7 @@
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"status\": \"done\"\n}",
+              "raw": "{\n  \"title\": \"Belajar Postman lagi\",\n  \"assignee_id\": null\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -725,7 +725,7 @@
                 "{{taskId}}"
               ]
             },
-            "description": "Cukup kirim isian yang ingin diubah. Isian lain tetap sama."
+            "description": "Khusus pembuat task. Cukup kirim isian yang ingin diubah, isian lain tetap sama. `assignee_id` berisi `null` berarti untuk semua user."
           },
           "response": [
             {
@@ -735,7 +735,7 @@
                 "header": [],
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"status\": \"done\"\n}",
+                  "raw": "{\n  \"title\": \"Belajar Postman lagi\",\n  \"assignee_id\": null\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -763,7 +763,7 @@
                 }
               ],
               "cookie": [],
-              "body": "{\n  \"id\": 4,\n  \"title\": \"Belajar Postman\",\n  \"description\": \"Latihan\",\n  \"status\": \"done\",\n  \"deadline\": \"2027-01-05\",\n  \"assignee_id\": 1,\n  \"assignee\": {\n    \"id\": 1,\n    \"name\": \"Oktova\"\n  }\n}"
+              "body": "{\n  \"id\": 4,\n  \"title\": \"Belajar Postman lagi\",\n  \"description\": \"Latihan\",\n  \"status\": \"todo\",\n  \"deadline\": \"2027-01-05\",\n  \"assignee_id\": null,\n  \"created_by_id\": 1,\n  \"created_at\": \"2027-01-01T09:00:00.123456+07:00\",\n  \"updated_at\": \"2027-01-01T09:15:30.654321+07:00\",\n  \"assignee\": null,\n  \"created_by\": {\n    \"id\": 1,\n    \"name\": \"Oktova\"\n  }\n}"
             },
             {
               "name": "400 - Status tidak dikenal",
@@ -803,6 +803,43 @@
               "body": "{\n  \"error\": \"Data task tidak valid\"\n}"
             },
             {
+              "name": "403 - Bukan pembuat",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"title\": \"Belajar Postman lagi\",\n  \"assignee_id\": null\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/tasks/{{taskId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "tasks",
+                    "{{taskId}}"
+                  ]
+                }
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"error\": \"Hanya pembuat task yang bisa mengedit\"\n}"
+            },
+            {
               "name": "404 - Task tidak ada",
               "originalRequest": {
                 "method": "PATCH",
@@ -824,6 +861,199 @@
                   "path": [
                     "tasks",
                     "999"
+                  ]
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"error\": \"Task tidak ditemukan\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Ubah status",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"done\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/tasks/{{taskId}}/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "tasks",
+                "{{taskId}}",
+                "status"
+              ]
+            },
+            "description": "Khusus pembuat dan assignee. Kalau `assignee_id` kosong, semua user boleh mengubah status."
+          },
+          "response": [
+            {
+              "name": "200 - Berhasil",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"status\": \"done\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/tasks/{{taskId}}/status",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "tasks",
+                    "{{taskId}}",
+                    "status"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": 4,\n  \"title\": \"Belajar Postman lagi\",\n  \"description\": \"Latihan\",\n  \"status\": \"done\",\n  \"deadline\": \"2027-01-05\",\n  \"assignee_id\": null,\n  \"created_by_id\": 1,\n  \"created_at\": \"2027-01-01T09:00:00.123456+07:00\",\n  \"updated_at\": \"2027-01-01T09:20:30.654321+07:00\",\n  \"assignee\": null,\n  \"created_by\": {\n    \"id\": 1,\n    \"name\": \"Oktova\"\n  }\n}"
+            },
+            {
+              "name": "400 - Status tidak dikenal",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"status\": \"selesai\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/tasks/{{taskId}}/status",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "tasks",
+                    "{{taskId}}",
+                    "status"
+                  ]
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"error\": \"Status tidak valid\"\n}"
+            },
+            {
+              "name": "403 - Bukan pembuat atau assignee",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"status\": \"done\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/tasks/{{taskId}}/status",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "tasks",
+                    "{{taskId}}",
+                    "status"
+                  ]
+                }
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"error\": \"Hanya pembuat dan assignee yang bisa mengubah status\"\n}"
+            },
+            {
+              "name": "404 - Task tidak ada",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"status\": \"done\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/tasks/999/status",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "tasks",
+                    "999",
+                    "status"
                   ]
                 }
               },
@@ -867,7 +1097,7 @@
                 "{{taskId}}"
               ]
             },
-            "description": "Menghapus task. Tetap menjawab 204 walaupun task sudah tidak ada."
+            "description": "Khusus pembuat task."
           },
           "response": [
             {
@@ -892,6 +1122,62 @@
               "header": [],
               "cookie": [],
               "body": ""
+            },
+            {
+              "name": "403 - Bukan pembuat",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/tasks/{{taskId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "tasks",
+                    "{{taskId}}"
+                  ]
+                }
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"error\": \"Hanya pembuat task yang bisa menghapus\"\n}"
+            },
+            {
+              "name": "404 - Task tidak ada",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/tasks/999",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "tasks",
+                    "999"
+                  ]
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"error\": \"Task tidak ditemukan\"\n}"
             }
           ]
         }

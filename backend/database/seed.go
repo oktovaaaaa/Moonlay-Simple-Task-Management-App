@@ -8,7 +8,6 @@ import (
 	"tatatugas/models"
 )
 
-// akun untuk demo
 func AddDemoData() error {
 	var count int64
 	if err := DB.Model(&models.User{}).Count(&count).Error; err != nil || count > 0 {
@@ -28,8 +27,7 @@ func AddDemoData() error {
 		return err
 	}
 
-	oktova, brahmana, kenedi := users[0].ID, users[1].ID, users[2].ID
-	// day(1) berarti besok, day(-1) berarti kemarin
+	oktova, brahmana, kenedi := &users[0].ID, &users[1].ID, &users[2].ID
 	day := func(n int) string { return time.Now().AddDate(0, 0, n).Format("2006-01-02") }
 
 	inputs := []models.TaskInput{
@@ -37,11 +35,11 @@ func AddDemoData() error {
 		{Title: "Buat API task", Description: "Endpoint untuk tambah, lihat, ubah, dan hapus data.", Status: "in_progress", Deadline: day(-1), AssigneeID: brahmana},
 		{Title: "Susun Postman Collection", Description: "Semua endpoint lengkap dengan contoh response.", Status: "in_review", Deadline: day(0), AssigneeID: kenedi},
 		{Title: "Hubungkan chatbot ke Gemini", Description: "Jawab pertanyaan seputar task dari data di database.", Status: "in_progress", Deadline: day(3), AssigneeID: oktova},
-		{Title: "Tulis README", Description: "Cara instalasi, akun demo, dan cara kerja chatbot.", Status: "todo", Deadline: day(7), AssigneeID: kenedi},
+		{Title: "Tulis README", Description: "Cara instalasi, akun demo, dan cara kerja chatbot.", Status: "todo", Deadline: day(7)},
 	}
 	tasks := make([]models.Task, len(inputs))
 	for i, input := range inputs {
-		tasks[i].TaskInput = input
+		tasks[i] = models.Task{TaskInput: input, CreatedByID: *oktova}
 	}
 	return DB.Create(&tasks).Error
 }

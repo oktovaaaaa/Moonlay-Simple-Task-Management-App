@@ -5,17 +5,14 @@ import (
 	"tatatugas/models"
 )
 
-// mengambil semua task beserta assigne, deadline terdekat di paling atas
-
 func GetTasks() ([]models.Task, error) {
 	tasks := []models.Task{}
-	err := database.DB.Preload("Assignee").Order("deadline,id").Find(&tasks).Error
+	err := database.DB.Preload("Assignee").Preload("CreatedBy").Order("deadline,id").Find(&tasks).Error
 	return tasks, err
 }
 
-// findTasks mencari task untuk chatbot, deadline terdekat di paling atas
 func FindTasks(filter models.TaskFilter) ([]models.Task, error) {
-	query := database.DB.Joins("Assignee").Order("deadline, tasks.id")
+	query := database.DB.Joins("Assignee").Joins("CreatedBy").Order("deadline, tasks.id")
 	if len(filter.Status) > 0 {
 		query = query.Where("status IN ?", filter.Status)
 	}
@@ -23,7 +20,10 @@ func FindTasks(filter models.TaskFilter) ([]models.Task, error) {
 		query = query.Where("title ILIKE ?", "%"+filter.Title+"%")
 	}
 	if filter.Assignee != "" {
-		query = query.Where(`"Assignee".name ILIKE ?`, "%"+filter.Assignee+"%")
+		query = query.Where(`"Assignee".name ILIKE ? OR assignee_id IS NULL`, "%"+filter.Assignee+"%")
+	}
+	if filter.CreatedBy != "" {
+		query = query.Where(`"CreatedBy".name ILIKE ?`, "%"+filter.CreatedBy+"%")
 	}
 	if filter.DeadlineFrom != "" {
 		query = query.Where("deadline >= ?", filter.DeadlineFrom)
@@ -38,12 +38,12 @@ func FindTasks(filter models.TaskFilter) ([]models.Task, error) {
 
 func GetTask(id int) (models.Task, error) {
 	var task models.Task
-	err := database.DB.Preload("Assignee").First(&task, id).Error
+	err := database.DB.Preload("Assignee").Preload("CreatedBy").First(&task, id).Error
 	return task, err
 }
 
-func CreateTask(input models.TaskInput) (models.Task, error) {
-	task := models.Task{TaskInput: input}
+func CreateTask(input models.TaskInput, userID int) (models.Task, error) {
+	task := models.Task{TaskInput: input, CreatedByID: userID}
 	if err := database.DB.Create(&task).Error; err != nil {
 		return task, err
 	}
@@ -51,7 +51,7 @@ func CreateTask(input models.TaskInput) (models.Task, error) {
 }
 
 func UpdateTask(task models.Task) (models.Task, error) {
-	if err := database.DB.Omit("Assignee").Save(&task).Error; err != nil {
+	if err := database.DB.Omit("Assignee", "CreatedBy").Save(&task).Error; err != nil {
 		return task, err
 	}
 	return GetTask(task.ID)

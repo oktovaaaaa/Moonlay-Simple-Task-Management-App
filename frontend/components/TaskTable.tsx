@@ -4,7 +4,6 @@ import TaskMenu, { type TaskActions } from "./TaskMenu";
 import { getDeadlineState } from "@/lib/filters";
 import { statuses, type Status, type Task } from "@/lib/types";
 
-// di hp setiap baris tampil seperti kartu, di layar lebar menjadi tabel
 export default function TaskTable({ tasks, ...actions }: TaskActions & { tasks: Task[] }) {
   if (tasks.length === 0) {
     return (
@@ -40,9 +39,13 @@ export default function TaskTable({ tasks, ...actions }: TaskActions & { tasks: 
                 <StatusBadge status={task.status} />
               </td>
               <td>
-                <span className="flex items-center gap-2 whitespace-nowrap">
-                  <Avatar user={task.assignee} /> {task.assignee.name}
-                </span>
+                <div className="flex items-center gap-2 whitespace-nowrap">
+                  <Avatar user={task.assignee} />
+                  <div>
+                    <p>{task.assignee?.name ?? "Semua user"}</p>
+                    <p className="text-xs text-muted">Dari {task.created_by.name}</p>
+                  </div>
+                </div>
               </td>
               <td>
                 <Deadline task={task} />

@@ -13,12 +13,18 @@ export type TaskInput = {
   description: string;
   status: Status;
   deadline: string;
-  assignee_id: number;
+  assignee_id: number | null;
 };
 
-export type Task = TaskInput & { id: number; assignee: User };
+export type Task = TaskInput & {
+  id: number;
+  created_by_id: number;
+  created_at: string;
+  updated_at: string;
+  assignee: User | null;
+  created_by: User;
+};
 
-// urutannya sama dengan urutan di menu dan form
 export const statuses: { value: Status; label: string; icon: LucideIcon; color: string; badge: string }[] = [
   { value: "todo", label: "Todo", icon: CircleDashed, color: "text-slate-500", badge: "bg-slate-100 text-slate-700" },
   { value: "in_progress", label: "Doing", icon: CircleDot, color: "text-amber-600", badge: "bg-amber-50 text-amber-800" },

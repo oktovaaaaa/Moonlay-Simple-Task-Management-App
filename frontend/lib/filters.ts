@@ -15,23 +15,22 @@ type SortOption = { value: string; label: string; compare: (a: Task, b: Task) =>
 
 const isDone = (task: Task) => Number(task.status === "done");
 const compareDeadline = (a: Task, b: Task) => a.deadline.localeCompare(b.deadline);
+const compareCreated = (a: Task, b: Task) => Date.parse(a.created_at) - Date.parse(b.created_at) || a.id - b.id;
+const compareUpdated = (a: Task, b: Task) => Date.parse(a.updated_at) - Date.parse(b.updated_at) || a.id - b.id;
 const compareTitle = (a: Task, b: Task) => a.title.localeCompare(b.title, "id");
 
-// paling mendesak: deadline terdekat dulu, task yang sudah done di bawah
-// id task selalu bertambah, jadi id terbesar adalah task terbaru
 export const sortOptions: SortOption[] = [
   { value: "urgent", label: "Paling mendesak", compare: (a, b) => isDone(a) - isDone(b) || compareDeadline(a, b) },
   { value: "nearest", label: "Deadline terdekat", compare: compareDeadline },
   { value: "farthest", label: "Deadline terjauh", compare: (a, b) => compareDeadline(b, a) },
-  { value: "newest", label: "Terbaru dibuat", compare: (a, b) => b.id - a.id },
-  { value: "oldest", label: "Terlama dibuat", compare: (a, b) => a.id - b.id },
+  { value: "newest", label: "Terbaru dibuat", compare: (a, b) => compareCreated(b, a) },
+  { value: "oldest", label: "Terlama dibuat", compare: compareCreated },
+  { value: "updated", label: "Terakhir diubah", compare: (a, b) => compareUpdated(b, a) },
   { value: "title_asc", label: "Judul A-Z", compare: compareTitle },
   { value: "title_desc", label: "Judul Z-A", compare: (a, b) => compareTitle(b, a) },
 ];
 
-// task yang sudah done tidak lagi dianggap lewat deadline
 export function getDeadlineState(task: Task) {
-  // hasilnya seperti 2026-12-31, sama dengan format deadline
   const today = new Date().toLocaleDateString("sv-SE");
   if (task.status === "done") return "done";
   if (task.deadline === today) return "today";

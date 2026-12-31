@@ -35,7 +35,7 @@ func CreateTask(c *gin.Context) {
 		return
 	}
 
-	task, err := services.CreateTask(input)
+	task, err := services.CreateTask(input, c.GetInt("userID"))
 	if err != nil {
 		sendSaveError(c, err)
 		return
@@ -49,25 +49,62 @@ func UpdateTask(c *gin.Context) {
 		sendError(c, http.StatusNotFound, "Task tidak ditemukan")
 		return
 	}
+	if task.CreatedByID != c.GetInt("userID") {
+		sendError(c, http.StatusForbidden, "Hanya pembuat task yang bisa mengedit")
+		return
+	}
 
 	if err := c.ShouldBindJSON(&task.TaskInput); err != nil {
 		sendError(c, http.StatusBadRequest, "Data task tidak valid")
 		return
 	}
-	task, err = services.UpdateTask(task)
+	saveTask(c, task)
+}
+
+func UpdateStatus(c *gin.Context) {
+	task, err := services.GetTask(readID(c))
+	if err != nil {
+		sendError(c, http.StatusNotFound, "Task tidak ditemukan")
+		return
+	}
+	if !task.CanChangeStatus(c.GetInt("userID")) {
+		sendError(c, http.StatusForbidden, "Hanya pembuat dan assignee yang bisa mengubah status")
+		return
+	}
+
+	var input models.StatusInput
+	if err := c.ShouldBindJSON(&input); err != nil {
+		sendError(c, http.StatusBadRequest, "Status tidak valid")
+		return
+	}
+	task.Status = input.Status
+	saveTask(c, task)
+}
+
+func DeleteTask(c *gin.Context) {
+	task, err := services.GetTask(readID(c))
+	if err != nil {
+		sendError(c, http.StatusNotFound, "Task tidak ditemukan")
+		return
+	}
+	if task.CreatedByID != c.GetInt("userID") {
+		sendError(c, http.StatusForbidden, "Hanya pembuat task yang bisa menghapus")
+		return
+	}
+	if err := services.DeleteTask(task.ID); err != nil {
+		sendError(c, http.StatusInternalServerError, "Gagal menghapus task")
+		return
+	}
+	c.Status(http.StatusNoContent)
+}
+
+func saveTask(c *gin.Context, task models.Task) {
+	task, err := services.UpdateTask(task)
 	if err != nil {
 		sendSaveError(c, err)
 		return
 	}
 	c.JSON(http.StatusOK, task)
-}
-
-func DeleteTask(c *gin.Context) {
-	if err := services.DeleteTask(readID(c)); err != nil {
-		sendError(c, http.StatusInternalServerError, "Gagal menghapus task")
-		return
-	}
-	c.Status(http.StatusNoContent)
 }
 
 func readID(c *gin.Context) int {

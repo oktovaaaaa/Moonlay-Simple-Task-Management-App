@@ -1,6 +1,6 @@
 /bpmn/
 /PRD.md
-/docs/erd.png
 /docs/erd.dbml
+/APIKey.*
 
 .env

@@ -1,24 +1,33 @@
-import { Ellipsis, Pencil, Trash2 } from "lucide-react";
+import { Ellipsis, Lock, Pencil, Trash2 } from "lucide-react";
 import { useRef } from "react";
-import { statuses, type Status, type Task } from "@/lib/types";
+import { isAssignee, isCreator } from "@/lib/access";
+import { statuses, type Status, type Task, type User } from "@/lib/types";
 
 export type TaskActions = {
+  me: User;
   onEdit: (task: Task) => void;
   onDelete: (task: Task) => void;
   onStatusChange: (task: Task, status: Status) => void;
 };
 
-// tombol titik tiga di setiap task, berisi pindah status, edit, dan hapus
-export default function TaskMenu({ task, onEdit, onDelete, onStatusChange }: TaskActions & { task: Task }) {
+export default function TaskMenu({ task, me, onEdit, onDelete, onStatusChange }: TaskActions & { task: Task }) {
   const menu = useRef<HTMLDetailsElement>(null);
   const close = () => menu.current?.removeAttribute("open");
+  const canEdit = isCreator(task, me.id);
+
+  if (!canEdit && !isAssignee(task, me.id)) {
+    return (
+      <span title="Hanya pembuat dan assignee yang bisa mengubah" className="flex size-8 items-center justify-center text-muted">
+        <Lock size={16} aria-label="Hanya bisa dilihat" />
+      </span>
+    );
+  }
 
   return (
     <details
       ref={menu}
       className="relative"
       onKeyDown={(event) => event.key === "Escape" && close()}
-      // menutup menu saat user mengklik di luar menu
       onBlur={(event) => !event.currentTarget.contains(event.relatedTarget) && close()}
     >
       <summary
@@ -41,13 +50,17 @@ export default function TaskMenu({ task, onEdit, onDelete, onStatusChange }: Tas
               <Icon size={16} className={color} /> {label}
             </button>
           ))}
-        <hr className="my-1.5 border-line" />
-        <button className="button-text" onClick={() => onEdit(task)}>
-          <Pencil size={16} /> Edit
-        </button>
-        <button className="button-text text-red-700" onClick={() => onDelete(task)}>
-          <Trash2 size={16} /> Hapus
-        </button>
+        {canEdit && (
+          <>
+            <hr className="my-1.5 border-line" />
+            <button className="button-text" onClick={() => onEdit(task)}>
+              <Pencil size={16} /> Edit
+            </button>
+            <button className="button-text text-red-700" onClick={() => onDelete(task)}>
+              <Trash2 size={16} /> Hapus
+            </button>
+          </>
+        )}
       </div>
     </details>
   );

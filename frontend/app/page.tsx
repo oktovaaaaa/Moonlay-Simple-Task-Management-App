@@ -5,12 +5,14 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import Avatar from "@/components/Avatar";
 import ChatBox from "@/components/ChatBox";
+import DeleteDialog from "@/components/DeleteDialog";
 import Sidebar, { type Filter } from "@/components/Sidebar";
 import TaskFilters from "@/components/TaskFilters";
 import TaskForm from "@/components/TaskForm";
 import TaskStats from "@/components/TaskStats";
 import TaskTable from "@/components/TaskTable";
-import { deleteTask, getTasks, getUsers, updateTask } from "@/lib/api";
+import { isAssignee } from "@/lib/access";
+import { deleteTask, getTasks, getUsers, updateStatus } from "@/lib/api";
 import { getUser } from "@/lib/auth";
 import { defaultFilters, filterTasks } from "@/lib/filters";
 import type { Task, User } from "@/lib/types";
@@ -23,6 +25,7 @@ export default function HomePage() {
   const [filter, setFilter] = useState<Filter>("all");
   const [filters, setFilters] = useState(defaultFilters);
   const [form, setForm] = useState<Partial<Task>>();
+  const [deleting, setDeleting] = useState<Task>();
   const [chatOpen, setChatOpen] = useState(false);
   const [error, setError] = useState("");
 
@@ -42,7 +45,6 @@ export default function HomePage() {
     );
   }, [router]);
 
-  // menunggu perubahan tersimpan, lalu mengambil daftar task terbaru
   async function refreshTasks(change?: Promise<unknown>) {
     try {
       await change;
@@ -53,10 +55,6 @@ export default function HomePage() {
     }
   }
 
-  function confirmDelete(task: Task) {
-    if (confirm(`Hapus task "${task.title}"?`)) refreshTasks(deleteTask(task.id));
-  }
-
   function closeForm() {
     setForm(undefined);
   }
@@ -64,9 +62,8 @@ export default function HomePage() {
   if (!me) return <p className="p-8 text-muted">{error || "Memuat..."}</p>;
 
   const assigneeID = filter === "mine" ? me.id : filter;
-  const memberTasks = tasks.filter((task) => assigneeID === "all" || task.assignee_id === assigneeID);
+  const memberTasks = tasks.filter((task) => assigneeID === "all" || isAssignee(task, assigneeID));
 
-  // task baru mengikuti status dan anggota tim yang sedang dipilih
   function addTask() {
     setForm({
       status: filters.status === "all" ? "todo" : filters.status,
@@ -103,9 +100,10 @@ export default function HomePage() {
         <TaskFilters filters={filters} onChange={setFilters} />
         <TaskTable
           tasks={filterTasks(memberTasks, filters)}
+          me={me}
           onEdit={setForm}
-          onDelete={confirmDelete}
-          onStatusChange={(task, status) => refreshTasks(updateTask(task.id, { status }))}
+          onDelete={setDeleting}
+          onStatusChange={(task, status) => refreshTasks(updateStatus(task.id, status))}
         />
       </main>
 
@@ -118,6 +116,16 @@ export default function HomePage() {
           onSaved={() => {
             closeForm();
             refreshTasks();
+          }}
+        />
+      )}
+      {deleting && (
+        <DeleteDialog
+          task={deleting}
+          onClose={() => setDeleting(undefined)}
+          onConfirm={() => {
+            setDeleting(undefined);
+            refreshTasks(deleteTask(deleting.id));
           }}
         />
       )}

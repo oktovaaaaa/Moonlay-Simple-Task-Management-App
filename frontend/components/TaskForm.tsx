@@ -5,16 +5,18 @@ import Field from "./Field";
 import { createTask, updateTask } from "@/lib/api";
 import { statuses, type Status, type Task, type User } from "@/lib/types";
 
+const formatTime = (value: string) =>
+  new Date(value).toLocaleString("id-ID", { dateStyle: "medium", timeStyle: "short" });
+
 type Props = { task: Partial<Task>; users: User[]; onClose: () => void; onSaved: () => void };
 
-// form yang sama dipakai untuk tambah dan edit, task baru belum punya id
 export default function TaskForm({ task, users, onClose, onSaved }: Props) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [title, setTitle] = useState(task.title ?? "");
   const [description, setDescription] = useState(task.description ?? "");
   const [status, setStatus] = useState<Status>(task.status ?? "todo");
   const [deadline, setDeadline] = useState(task.deadline ?? "");
-  const [assigneeID, setAssigneeID] = useState(task.assignee_id ?? 0);
+  const [assignee, setAssignee] = useState(task.assignee_id === null ? "all" : String(task.assignee_id ?? ""));
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -25,10 +27,11 @@ export default function TaskForm({ task, users, onClose, onSaved }: Props) {
     event.preventDefault();
     setSubmitted(true);
     setError("");
-    if (!title.trim() || !deadline || !assigneeID) return;
+    if (!title.trim() || !deadline || !assignee) return;
 
     setLoading(true);
-    const input = { title: title.trim(), description, status, deadline, assignee_id: assigneeID };
+    const assignee_id = assignee === "all" ? null : Number(assignee);
+    const input = { title: title.trim(), description, status, deadline, assignee_id };
     try {
       await (task.id ? updateTask(task.id, input) : createTask(input));
       onSaved();
@@ -78,15 +81,21 @@ export default function TaskForm({ task, users, onClose, onSaved }: Props) {
             />
           </Field>
         </div>
-        <Field id="assignee" label="Assignee" error={submitted && !assigneeID ? "Pilih penanggung jawab task" : ""}>
-          <select id="assignee" className="input" value={assigneeID} onChange={(event) => setAssigneeID(Number(event.target.value))}>
-            <option value={0} disabled>Pilih user</option>
+        <Field id="assignee" label="Assignee" error={submitted && !assignee ? "Pilih penanggung jawab task" : ""}>
+          <select id="assignee" className="input" value={assignee} onChange={(event) => setAssignee(event.target.value)}>
+            <option value="" disabled>Pilih user</option>
+            <option value="all">Semua user</option>
             {users.map((user) => (
               <option key={user.id} value={user.id}>{user.name}</option>
             ))}
           </select>
         </Field>
 
+        {task.created_at && task.updated_at && (
+          <p className="text-xs text-muted">
+            Dibuat {formatTime(task.created_at)} · Diubah {formatTime(task.updated_at)}
+          </p>
+        )}
         {error && <p role="alert" className="text-sm text-red-600">{error}</p>}
         <div className="flex justify-end gap-2">
           <button type="button" className="button-text" onClick={() => dialog.current?.close()}>Batal</button>

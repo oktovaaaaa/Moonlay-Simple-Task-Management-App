@@ -2,10 +2,10 @@ import { CircleUser, LayoutDashboard, LogOut, Sparkles } from "lucide-react";
 import Image from "next/image";
 import type { ReactNode } from "react";
 import Avatar from "./Avatar";
+import { isAssignee } from "@/lib/access";
 import { logout } from "@/lib/auth";
 import type { Task, User } from "@/lib/types";
 
-// angka berarti id anggota tim yang dipilih
 export type Filter = "all" | "mine" | number;
 
 type Props = {
@@ -17,9 +17,8 @@ type Props = {
   onOpenChat: () => void;
 };
 
-// di hp menjadi baris menu di atas, di laptop menjadi menu samping
 export default function Sidebar({ tasks, users, me, filter, onFilter, onOpenChat }: Props) {
-  const countTasks = (user: User) => tasks.filter((task) => task.assignee_id === user.id).length;
+  const countTasks = (user: User) => tasks.filter((task) => isAssignee(task, user.id)).length;
   const itemProps = (value: Filter) => ({ active: filter === value, onClick: () => onFilter(value) });
 
   return (
