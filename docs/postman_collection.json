@@ -124,7 +124,7 @@
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"username\": \"oktovaaaaa\",\n  \"password\": \"Oktovalolos123!\",\n  \"captcha_id\": \"{{captchaId}}\",\n  \"captcha_answer\": \"12345\"\n}",
+              "raw": "{\n  \"email\": \"oktova@email.com\",\n  \"password\": \"Oktovalolos123!\",\n  \"captcha_id\": \"{{captchaId}}\",\n  \"captcha_answer\": \"12345\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -153,7 +153,7 @@
                 "header": [],
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"username\": \"oktovaaaaa\",\n  \"password\": \"Oktovalolos123!\",\n  \"captcha_id\": \"{{captchaId}}\",\n  \"captcha_answer\": \"12345\"\n}",
+                  "raw": "{\n  \"email\": \"oktova@email.com\",\n  \"password\": \"Oktovalolos123!\",\n  \"captcha_id\": \"{{captchaId}}\",\n  \"captcha_answer\": \"12345\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -180,7 +180,7 @@
                 }
               ],
               "cookie": [],
-              "body": "{\n  \"token\": \"eyJhbGciOiJIUzI1NiIs...\",\n  \"user\": {\n    \"id\": 1,\n    \"name\": \"Oktova\",\n    \"username\": \"oktovaaaaa\"\n  }\n}"
+              "body": "{\n  \"token\": \"eyJhbGciOiJIUzI1NiIs...\",\n  \"user\": {\n    \"id\": 1,\n    \"name\": \"Oktova\"\n  }\n}"
             },
             {
               "name": "401 - Password salah",
@@ -192,7 +192,7 @@
                 "header": [],
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"username\": \"oktovaaaaa\",\n  \"password\": \"inisalahkarenaoktogamungkingaloloshehe\",\n  \"captcha_id\": \"{{captchaId}}\",\n  \"captcha_answer\": \"12345\"\n}",
+                  "raw": "{\n  \"email\": \"oktova@email.com\",\n  \"password\": \"inisalahkarenaoktogamungkingaloloshehe\",\n  \"captcha_id\": \"{{captchaId}}\",\n  \"captcha_answer\": \"12345\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -219,7 +219,7 @@
                 }
               ],
               "cookie": [],
-              "body": "{\n  \"error\": \"Username atau password salah\"\n}"
+              "body": "{\n  \"error\": \"Email atau password salah\"\n}"
             },
             {
               "name": "400 - Isian kosong",
@@ -231,7 +231,7 @@
                 "header": [],
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"username\": \"\",\n  \"password\": \"\",\n  \"captcha_id\": \"{{captchaId}}\",\n  \"captcha_answer\": \"\"\n}",
+                  "raw": "{\n  \"email\": \"\",\n  \"password\": \"\",\n  \"captcha_id\": \"{{captchaId}}\",\n  \"captcha_answer\": \"\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -258,7 +258,7 @@
                 }
               ],
               "cookie": [],
-              "body": "{\n  \"error\": \"Username, password, dan captcha wajib diisi\"\n}"
+              "body": "{\n  \"error\": \"Email, password, dan captcha wajib diisi\"\n}"
             },
             {
               "name": "400 - Captcha salah",
@@ -270,7 +270,7 @@
                 "header": [],
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"username\": \"oktovaaaaa\",\n  \"password\": \"Oktovalolos123!\",\n  \"captcha_id\": \"{{captchaId}}\",\n  \"captcha_answer\": \"12345\"\n}",
+                  "raw": "{\n  \"email\": \"oktova@email.com\",\n  \"password\": \"Oktovalolos123!\",\n  \"captcha_id\": \"{{captchaId}}\",\n  \"captcha_answer\": \"12345\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -359,7 +359,7 @@
                 }
               ],
               "cookie": [],
-              "body": "[\n  {\n    \"id\": 2,\n    \"name\": \"Brahmana\",\n    \"username\": \"brahmana\"\n  },\n  {\n    \"id\": 3,\n    \"name\": \"Kenedi\",\n    \"username\": \"kenedi\"\n  },\n  {\n    \"id\": 1,\n    \"name\": \"Oktova\",\n    \"username\": \"oktovaaaaa\"\n  }\n]"
+              "body": "[\n  {\n    \"id\": 2,\n    \"name\": \"Brahmana\"\n  },\n  {\n    \"id\": 3,\n    \"name\": \"Kenedi\"\n  },\n  {\n    \"id\": 1,\n    \"name\": \"Oktova\"\n  }\n]"
             },
             {
               "name": "401 - Tanpa token",
@@ -451,7 +451,7 @@
                 }
               ],
               "cookie": [],
-              "body": "[\n  {\n    \"id\": 1,\n    \"title\": \"Desain halaman login\",\n    \"description\": \"\",\n    \"status\": \"done\",\n    \"deadline\": \"2026-12-31\",\n    \"assignee_id\": 1,\n    \"assignee\": {\n      \"id\": 1,\n      \"name\": \"Oktova\",\n      \"username\": \"oktovaaaaa\"\n    }\n  },\n  {\n    \"id\": 2,\n    \"title\": \"Buat API task\",\n    \"description\": \"\",\n    \"status\": \"in_progress\",\n    \"deadline\": \"2026-12-31\",\n    \"assignee_id\": 2,\n    \"assignee\": {\n      \"id\": 2,\n      \"name\": \"Brahmana\",\n      \"username\": \"brahmana\"\n    }\n  },\n  {\n    \"id\": 3,\n    \"title\": \"Tulis README\",\n    \"description\": \"\",\n    \"status\": \"todo\",\n    \"deadline\": \"2027-01-07\",\n    \"assignee_id\": 3,\n    \"assignee\": {\n      \"id\": 3,\n      \"name\": \"Kenedi\",\n      \"username\": \"kenedi\"\n    }\n  }\n]"
+              "body": "[\n  {\n    \"id\": 1,\n    \"title\": \"Desain halaman login\",\n    \"description\": \"\",\n    \"status\": \"done\",\n    \"deadline\": \"2026-12-31\",\n    \"assignee_id\": 1,\n    \"assignee\": {\n      \"id\": 1,\n      \"name\": \"Oktova\"\n    }\n  },\n  {\n    \"id\": 2,\n    \"title\": \"Buat API task\",\n    \"description\": \"\",\n    \"status\": \"in_progress\",\n    \"deadline\": \"2026-12-31\",\n    \"assignee_id\": 2,\n    \"assignee\": {\n      \"id\": 2,\n      \"name\": \"Brahmana\"\n    }\n  },\n  {\n    \"id\": 3,\n    \"title\": \"Tulis README\",\n    \"description\": \"\",\n    \"status\": \"todo\",\n    \"deadline\": \"2027-01-07\",\n    \"assignee_id\": 3,\n    \"assignee\": {\n      \"id\": 3,\n      \"name\": \"Kenedi\"\n    }\n  }\n]"
             }
           ]
         },
@@ -527,7 +527,7 @@
                 }
               ],
               "cookie": [],
-              "body": "{\n  \"id\": 4,\n  \"title\": \"Belajar Postman\",\n  \"description\": \"Latihan\",\n  \"status\": \"todo\",\n  \"deadline\": \"2027-01-05\",\n  \"assignee_id\": 1,\n  \"assignee\": {\n    \"id\": 1,\n    \"name\": \"Oktova\",\n    \"username\": \"oktovaaaaa\"\n  }\n}"
+              "body": "{\n  \"id\": 4,\n  \"title\": \"Belajar Postman\",\n  \"description\": \"Latihan\",\n  \"status\": \"todo\",\n  \"deadline\": \"2027-01-05\",\n  \"assignee_id\": 1,\n  \"assignee\": {\n    \"id\": 1,\n    \"name\": \"Oktova\"\n  }\n}"
             },
             {
               "name": "400 - Judul kosong",
@@ -658,7 +658,7 @@
                 }
               ],
               "cookie": [],
-              "body": "{\n  \"id\": 4,\n  \"title\": \"Belajar Postman\",\n  \"description\": \"Latihan\",\n  \"status\": \"todo\",\n  \"deadline\": \"2027-01-05\",\n  \"assignee_id\": 1,\n  \"assignee\": {\n    \"id\": 1,\n    \"name\": \"Oktova\",\n    \"username\": \"oktovaaaaa\"\n  }\n}"
+              "body": "{\n  \"id\": 4,\n  \"title\": \"Belajar Postman\",\n  \"description\": \"Latihan\",\n  \"status\": \"todo\",\n  \"deadline\": \"2027-01-05\",\n  \"assignee_id\": 1,\n  \"assignee\": {\n    \"id\": 1,\n    \"name\": \"Oktova\"\n  }\n}"
             },
             {
               "name": "404 - Task tidak ada",
@@ -763,7 +763,7 @@
                 }
               ],
               "cookie": [],
-              "body": "{\n  \"id\": 4,\n  \"title\": \"Belajar Postman\",\n  \"description\": \"Latihan\",\n  \"status\": \"done\",\n  \"deadline\": \"2027-01-05\",\n  \"assignee_id\": 1,\n  \"assignee\": {\n    \"id\": 1,\n    \"name\": \"Oktova\",\n    \"username\": \"oktovaaaaa\"\n  }\n}"
+              "body": "{\n  \"id\": 4,\n  \"title\": \"Belajar Postman\",\n  \"description\": \"Latihan\",\n  \"status\": \"done\",\n  \"deadline\": \"2027-01-05\",\n  \"assignee_id\": 1,\n  \"assignee\": {\n    \"id\": 1,\n    \"name\": \"Oktova\"\n  }\n}"
             },
             {
               "name": "400 - Status tidak dikenal",

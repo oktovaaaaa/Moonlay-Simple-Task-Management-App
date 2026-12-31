@@ -13,7 +13,7 @@ func GetTasks() ([]models.Task, error) {
 	return tasks, err
 }
 
-// findTasks mencari task untuk chatbot, deadline terdekat di paling atas.
+// findTasks mencari task untuk chatbot, deadline terdekat di paling atas
 func FindTasks(filter models.TaskFilter) ([]models.Task, error) {
 	query := database.DB.Joins("Assignee").Order("deadline, tasks.id")
 	if len(filter.Status) > 0 {

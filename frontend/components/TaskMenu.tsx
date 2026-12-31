@@ -8,7 +8,7 @@ export type TaskActions = {
   onStatusChange: (task: Task, status: Status) => void;
 };
 
-// tombol titik tiga di kartu, berisi pindah status, edit, dan hapus.
+// tombol titik tiga di setiap task, berisi pindah status, edit, dan hapus
 export default function TaskMenu({ task, onEdit, onDelete, onStatusChange }: TaskActions & { task: Task }) {
   const menu = useRef<HTMLDetailsElement>(null);
   const close = () => menu.current?.removeAttribute("open");
@@ -18,12 +18,12 @@ export default function TaskMenu({ task, onEdit, onDelete, onStatusChange }: Tas
       ref={menu}
       className="relative"
       onKeyDown={(event) => event.key === "Escape" && close()}
-      // menutup menu saat user mengklik di luar menu.
+      // menutup menu saat user mengklik di luar menu
       onBlur={(event) => !event.currentTarget.contains(event.relatedTarget) && close()}
     >
       <summary
         aria-label={`Menu ${task.title}`}
-        className="button-icon -mt-1.5 -mr-2 list-none [&::-webkit-details-marker]:hidden"
+        className="button-icon list-none [&::-webkit-details-marker]:hidden"
       >
         <Ellipsis size={18} />
       </summary>

@@ -19,7 +19,7 @@ const styles = {
   error: "bg-red-50 text-red-700",
 };
 
-// tetap terpasang saat ditutup supaya isi percakapan tidak hilang.
+// tetap terpasang saat ditutup supaya isi percakapan tidak hilang
 export default function ChatBox({ open, onClose }: { open: boolean; onClose: () => void }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const input = useRef<HTMLInputElement>(null);
@@ -117,7 +117,7 @@ export default function ChatBox({ open, onClose }: { open: boolean; onClose: () 
   );
 }
 
-// baris daftar seperti "- Judul | Status | Deadline | Nama" tampil sebagai kartu kecil.
+// baris daftar seperti "- Judul | Status | Deadline | Nama" tampil sebagai kartu kecil
 function Line({ text }: { text: string }) {
   const [title, ...details] = text.replace(/^- /, "").split(" | ");
   if (details.length === 0) return <p>{text}</p>;

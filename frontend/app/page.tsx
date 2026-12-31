@@ -1,16 +1,19 @@
 "use client";
 
-import { Plus, Search } from "lucide-react";
+import { Plus } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import Avatar from "@/components/Avatar";
 import ChatBox from "@/components/ChatBox";
 import Sidebar, { type Filter } from "@/components/Sidebar";
-import TaskBoard from "@/components/TaskBoard";
+import TaskFilters from "@/components/TaskFilters";
 import TaskForm from "@/components/TaskForm";
+import TaskStats from "@/components/TaskStats";
+import TaskTable from "@/components/TaskTable";
 import { deleteTask, getTasks, getUsers, updateTask } from "@/lib/api";
 import { getUser } from "@/lib/auth";
-import type { Status, Task, User } from "@/lib/types";
+import { defaultFilters, filterTasks } from "@/lib/filters";
+import type { Task, User } from "@/lib/types";
 
 export default function HomePage() {
   const router = useRouter();
@@ -18,7 +21,7 @@ export default function HomePage() {
   const [tasks, setTasks] = useState<Task[]>([]);
   const [users, setUsers] = useState<User[]>([]);
   const [filter, setFilter] = useState<Filter>("all");
-  const [search, setSearch] = useState("");
+  const [filters, setFilters] = useState(defaultFilters);
   const [form, setForm] = useState<Partial<Task>>();
   const [chatOpen, setChatOpen] = useState(false);
   const [error, setError] = useState("");
@@ -39,7 +42,7 @@ export default function HomePage() {
     );
   }, [router]);
 
-  // menunggu perubahan tersimpan, lalu mengambil daftar task terbaru.
+  // menunggu perubahan tersimpan, lalu mengambil daftar task terbaru
   async function refreshTasks(change?: Promise<unknown>) {
     try {
       await change;
@@ -61,15 +64,14 @@ export default function HomePage() {
   if (!me) return <p className="p-8 text-muted">{error || "Memuat..."}</p>;
 
   const assigneeID = filter === "mine" ? me.id : filter;
-  const shownTasks = tasks.filter(
-    (task) =>
-      (assigneeID === "all" || task.assignee_id === assigneeID) &&
-      task.title.toLowerCase().includes(search.trim().toLowerCase()),
-  );
+  const memberTasks = tasks.filter((task) => assigneeID === "all" || task.assignee_id === assigneeID);
 
-  // task baru mengikuti kolom dan anggota tim yang sedang dipilih.
-  function addTask(status: Status) {
-    setForm({ status, assignee_id: assigneeID === "all" ? undefined : assigneeID });
+  // task baru mengikuti status dan anggota tim yang sedang dipilih
+  function addTask() {
+    setForm({
+      status: filters.status === "all" ? "todo" : filters.status,
+      assignee_id: assigneeID === "all" ? undefined : assigneeID,
+    });
   }
 
   return (
@@ -84,23 +86,12 @@ export default function HomePage() {
       />
 
       <main className="m-3 min-w-0 flex-1 rounded-2xl bg-white">
-        <header className="flex flex-wrap items-center gap-3 border-b border-line px-4 py-4 sm:px-6">
-          <h1 className="mr-auto text-xl font-bold">Papan task</h1>
-          <label className="relative order-1 grow basis-48 sm:order-none sm:grow-0 sm:basis-56">
-            <Search size={16} className="absolute top-1/2 left-3 -translate-y-1/2 text-muted" />
-            <input
-              type="search"
-              aria-label="Cari task"
-              placeholder="Cari task"
-              className="input mt-0 pl-9"
-              value={search}
-              onChange={(event) => setSearch(event.target.value)}
-            />
-          </label>
-          <button className="button" onClick={() => addTask("todo")}>
+        <header className="flex items-center gap-3 border-b border-line px-4 py-4 sm:px-6">
+          <h1 className="mr-auto text-lg font-bold whitespace-nowrap sm:text-xl">Daftar task</h1>
+          <button className="button whitespace-nowrap max-sm:px-3" onClick={addTask}>
             <Plus size={18} /> Tambah task
           </button>
-          <span title={me.name} className="order-1 sm:order-none">
+          <span title={me.name} className="max-sm:hidden">
             <Avatar user={me} size="size-9 text-sm" />
           </span>
         </header>
@@ -108,9 +99,10 @@ export default function HomePage() {
         {error && (
           <p role="alert" className="mx-4 mt-4 rounded-lg bg-red-50 p-3 text-sm text-red-700 sm:mx-6">{error}</p>
         )}
-        <TaskBoard
-          tasks={shownTasks}
-          onAdd={addTask}
+        <TaskStats tasks={memberTasks} />
+        <TaskFilters filters={filters} onChange={setFilters} />
+        <TaskTable
+          tasks={filterTasks(memberTasks, filters)}
           onEdit={setForm}
           onDelete={confirmDelete}
           onStatusChange={(task, status) => refreshTasks(updateTask(task.id, { status }))}

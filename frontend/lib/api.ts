@@ -1,14 +1,14 @@
 import { getToken, logout } from "./auth";
 import type { Captcha, LoginInput, Task, TaskInput, User } from "./types";
 
-// semua panggilan ke backend lewat fungsi ini.
+// semua panggilan ke backend lewat fungsi ini
 async function request(path: string, method = "GET", body?: object) {
   const response = await fetch(`/api${path}`, {
     method,
     headers: { "Content-Type": "application/json", Authorization: `Bearer ${getToken()}` },
     body: body && JSON.stringify(body),
   });
-  // token kedaluwarsa, jadi user harus login lagi.
+  // token kedaluwarsa, jadi user harus login lagi
   if (response.status === 401 && path !== "/login") logout();
   if (response.status === 204) return;
 

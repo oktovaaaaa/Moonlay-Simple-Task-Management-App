@@ -7,7 +7,7 @@ import { statuses, type Status, type Task, type User } from "@/lib/types";
 
 type Props = { task: Partial<Task>; users: User[]; onClose: () => void; onSaved: () => void };
 
-// form yang sama dipakai untuk tambah dan edit, task baru belum punya id.
+// form yang sama dipakai untuk tambah dan edit, task baru belum punya id
 export default function TaskForm({ task, users, onClose, onSaved }: Props) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [title, setTitle] = useState(task.title ?? "");

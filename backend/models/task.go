@@ -2,7 +2,7 @@ package models
 
 import "gorm.io/gorm"
 
-// TaskInput berisi data yang boleh diisi user.
+// TaskInput berisi data yang boleh diisi user
 type TaskInput struct {
 	Title       string `json:"title" binding:"required,max=150" gorm:"size:150;not null"`
 	Description string `json:"description" gorm:"type:text;not null;default:''"`
@@ -11,20 +11,20 @@ type TaskInput struct {
 	AssigneeID  int    `json:"assignee_id" binding:"required" gorm:"not null"`
 }
 
-// Task adalah satu baris di tabel tasks.
+// Task adalah satu baris di tabel tasks
 type Task struct {
 	ID int `json:"id"`
 	TaskInput
 	Assignee User `json:"assignee" binding:"-"`
 }
 
-// PostgreSQL mengembalikan tanggal beserta jam, jadi diambil "2026-12-31" saja.
+// PostgreSQL mengembalikan tanggal beserta jam, jadi diambil "2026-12-31" saja
 func (t *Task) AfterFind(*gorm.DB) error {
 	t.Deadline = t.Deadline[:10]
 	return nil
 }
 
-// taskFilter berisi pilihan pencarian, isian yang kosong diabaikan.
+// taskFilter berisi pilihan pencarian, isian yang kosong diabaikan
 type TaskFilter struct {
 	Status       []string `json:"status"`
 	Title        string   `json:"title"`

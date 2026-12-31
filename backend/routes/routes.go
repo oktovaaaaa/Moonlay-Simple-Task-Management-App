@@ -7,14 +7,14 @@ import (
 	"tatatugas/middleware"
 )
 
-// setp mendaftarkan semua alamat API.
+// setp mendaftarkan semua alamat API
 func Setup() *gin.Engine {
 	router := gin.Default()
 	api := router.Group("/api")
 	api.GET("/captcha", handlers.GetCaptcha)
 	api.POST("/login", handlers.Login)
 
-	// semua alamat di bawah ini wajib login.
+	// semua alamat di bawah ini wajib login
 	private := api.Group("", middleware.RequireLogin)
 	private.GET("/users", handlers.GetUsers)
 	private.GET("/tasks", handlers.GetTasks)

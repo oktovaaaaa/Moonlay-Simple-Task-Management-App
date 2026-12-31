@@ -9,7 +9,7 @@
   --font-sans: var(--font-jakarta);
 }
 
-/* gaya yang dipakai berulang di banyak halaman. */
+/* gaya yang dipakai berulang di banyak halaman */
 @layer components {
   .input {
     @apply mt-1 block w-full rounded-lg border border-gray-300 bg-white px-3 py-2 font-normal outline-none focus:border-primary focus:ring-2 focus:ring-primary/20;
@@ -25,7 +25,7 @@
   }
 }
 
-/* ikon mata bawaan edge disembunyikan, karena sudah ada tombolnya. */
+/* ikon mata bawaan edge disembunyikan, karena sudah ada tombolnya */
 input::-ms-reveal {
   display: none;
 }

@@ -9,10 +9,13 @@ import { getCaptcha, login } from "@/lib/api";
 import { saveLogin } from "@/lib/auth";
 import type { Captcha } from "@/lib/types";
 
+// akun demo langsung terisi, sama dengan data awal di backend
+const demo = { email: "oktova@email.com", password: "Oktovalolos123!" };
+
 export default function LoginPage() {
   const router = useRouter();
-  const [username, setUsername] = useState("");
-  const [password, setPassword] = useState("");
+  const [email, setEmail] = useState(demo.email);
+  const [password, setPassword] = useState(demo.password);
   const [showPassword, setShowPassword] = useState(false);
   const [captcha, setCaptcha] = useState<Captcha>();
   const [answer, setAnswer] = useState("");
@@ -21,7 +24,7 @@ export default function LoginPage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
-  // gambar baru diambil setiap kali angka attempt berubah.
+  // gambar baru diambil setiap kali angka attempt berubah
   useEffect(() => {
     getCaptcha().then(setCaptcha, (error) => setError(error.message));
   }, [attempt]);
@@ -36,12 +39,12 @@ export default function LoginPage() {
     event.preventDefault();
     setSubmitted(true);
     setError("");
-    if (!username || !password || !answer) return;
+    if (!email || !password || !answer) return;
 
     setLoading(true);
     try {
       const { token, user } = await login({
-        username,
+        email,
         password,
         captcha_id: captcha?.id ?? "",
         captcha_answer: answer,
@@ -51,7 +54,7 @@ export default function LoginPage() {
     } catch (error) {
       setSubmitted(false);
       setLoading(false);
-      // captcha hanya bisa dipakai satu kali, jadi diganti setelah gagal.
+      // captcha hanya bisa dipakai satu kali, jadi diganti setelah gagal
       changeCaptcha((error as Error).message);
     }
   }
@@ -63,16 +66,17 @@ export default function LoginPage() {
       <form onSubmit={submitLogin} noValidate className="w-full max-w-md space-y-4 rounded-2xl bg-white p-6 sm:p-9">
         <div className="mb-6">
           <h1 className="text-2xl font-bold">Masuk</h1>
-          <p className="mt-1 text-muted">Lanjutkan ke papan task tim kamu.</p>
+          <p className="mt-1 text-muted">Lanjutkan ke daftar task tim kamu.</p>
         </div>
 
-        <Field id="username" label="Username" error={submitted && !username ? "Username wajib diisi" : ""}>
+        <Field id="email" label="Email" error={submitted && !email ? "Email wajib diisi" : ""}>
           <input
-            id="username"
+            id="email"
             className="input h-11"
-            value={username}
-            onChange={(event) => setUsername(event.target.value)}
-            autoComplete="username"
+            type="email"
+            value={email}
+            onChange={(event) => setEmail(event.target.value)}
+            autoComplete="email"
           />
         </Field>
 
@@ -124,6 +128,12 @@ export default function LoginPage() {
         <button className="button h-11 w-full" disabled={loading}>
           {loading ? "Memproses..." : "Masuk"}
         </button>
+
+        <div className="rounded-lg bg-surface p-4 text-sm text-muted">
+          <h2 className="mb-1 font-semibold text-ink">Akun demo</h2>
+          <p>Email: oktova@email.com, brahmana@email.com, atau kenedi@email.com</p>
+          <p>Password: {demo.password}</p>
+        </div>
       </form>
     </main>
   );

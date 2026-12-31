@@ -4,6 +4,7 @@ import (
 	"errors"
 	"os"
 	"strconv"
+	"strings"
 	"time"
 
 	"github.com/golang-jwt/jwt/v5"
@@ -13,12 +14,14 @@ import (
 	"tatatugas/models"
 )
 
-var ErrWrongLogin = errors.New("username atau password salah")
+var ErrWrongLogin = errors.New("email atau password salah")
 
-// login mencocokkan username dan password, lalu membuat token.
-func Login(username, password string) (string, models.User, error) {
+// login mencocokkan email dan password, lalu membuat token
+func Login(email, password string) (string, models.User, error) {
 	var user models.User
-	if err := database.DB.First(&user, "username = ?", username).Error; err != nil {
+	// huruf besar dan spasi di ujung email diabaikan
+	email = strings.ToLower(strings.TrimSpace(email))
+	if err := database.DB.First(&user, "email = ?", email).Error; err != nil {
 		return "", user, ErrWrongLogin
 	}
 	if bcrypt.CompareHashAndPassword([]byte(user.PasswordHash), []byte(password)) != nil {
@@ -28,7 +31,7 @@ func Login(username, password string) (string, models.User, error) {
 	return token, user, err
 }
 
-// createToken membuat token berisi ID user yang berlaku 24 jam.
+// createToken membuat token berisi ID user yang berlaku 24 jam
 func CreateToken(userID int) (string, error) {
 	claims := jwt.RegisteredClaims{
 		Subject:   strconv.Itoa(userID),
@@ -37,7 +40,7 @@ func CreateToken(userID int) (string, error) {
 	return jwt.NewWithClaims(jwt.SigningMethodHS256, claims).SignedString([]byte(os.Getenv("JWT_SECRET")))
 }
 
-// checkToken memeriksa apakah token asli dan belum kedaluwarsa, lalu mengembalikan ID user.
+// checkToken memeriksa apakah token asli dan belum kedaluwarsa, lalu mengembalikan ID user
 func CheckToken(token string) (int, error) {
 	var claims jwt.RegisteredClaims
 	_, err := jwt.ParseWithClaims(token, &claims, func(*jwt.Token) (any, error) {
