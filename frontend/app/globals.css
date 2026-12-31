@@ -15,4 +15,10 @@
   .button {
     @apply cursor-pointer rounded-lg bg-primary px-4 py-2 font-semibold text-white hover:bg-primary/90 disabled:opacity-60;
   }
+  .button-text {
+    @apply cursor-pointer rounded-lg px-3 py-1.5 text-sm font-medium hover:bg-gray-100;
+  }
+  .badge {
+    @apply shrink-0 rounded-full px-2.5 py-1 text-xs font-medium;
+  }
 }

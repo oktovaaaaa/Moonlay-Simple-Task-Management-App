@@ -39,7 +39,7 @@ export default function LoginPage() {
         noValidate
         className="w-full max-w-sm space-y-4 rounded-2xl border border-gray-200 bg-white p-8"
       >
-        <Image src="/logo.svg" alt="TataTugas" width={171} height={36} priority />
+        <Image src="/logo.svg" alt="TataTugas" width={171} height={36} loading="eager" />
         <h1 className="text-gray-600">Masuk untuk melihat papan task tim.</h1>
 
         <Field label="Username" error={submitted && !username ? "Username wajib diisi" : ""}>
