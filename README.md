@@ -80,6 +80,8 @@ docs/
   postman_collection.json   dokumentasi API
   logo/                     logo aplikasi
   screenshots/              foto tampilan dan pengujian
+
+APIKey.pdf                  API key chatbot dan cara memasangnya
 ```
 
 ## Prasyarat
@@ -123,7 +125,7 @@ GEMINI_MODEL=gemini-3.5-flash-lite
 | `DATABASE_URL` | Ganti `password` dengan password PostgreSQL Anda |
 | `JWT_SECRET` | Kunci untuk token login. Isi bawaannya bisa langsung dipakai untuk mencoba di komputer sendiri |
 | `PORT` | Port backend |
-| `GEMINI_API_KEY` | Hanya untuk chatbot, boleh dikosongkan. Lihat [API key chatbot](#api-key-chatbot) |
+| `GEMINI_API_KEY` | Hanya untuk chatbot, boleh dikosongkan. Salin dari file [APIKey.pdf](APIKey.pdf) |
 | `GEMINI_MODEL` | Model Gemini, tidak perlu diubah |
 
 Kalau ingin memakai `JWT_SECRET` sendiri, buat teks acak dengan perintah ini:
@@ -296,7 +298,7 @@ ChatBox.tsx  -->  POST /api/chat  -->  services/chatbot.go  <-->  Gemini
 
 ### Cara menjalankan chatbot
 
-1. Isi `GEMINI_API_KEY` di `backend/.env`, tanpa spasi dan tanpa tanda kutip.
+1. Salin API key dari [APIKey.pdf](APIKey.pdf) ke `GEMINI_API_KEY` di `backend/.env`, tanpa spasi dan tanpa tanda kutip.
 2. Hentikan backend dengan `Ctrl + C`, lalu jalankan lagi `go run .`.
 3. Pastikan frontend juga berjalan.
 
