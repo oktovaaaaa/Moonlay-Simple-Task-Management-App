@@ -350,7 +350,7 @@ Batasan lainnya:
 
 ### API key chatbot
 
-Demi keamanan, API key tidak disimpan di repo ini. Dua API key, utama dan cadangan, dikirim lewat email dalam file `APIKey.pdf` beserta langkah memasangnya.
+Dua API key, utama dan cadangan, ada di file [APIKey.pdf](APIKey.pdf) beserta langkah memasangnya.
 
 API key sendiri juga bisa dibuat gratis di [Google AI Studio](https://aistudio.google.com/apikey).
 
