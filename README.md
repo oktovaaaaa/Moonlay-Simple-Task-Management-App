@@ -2,6 +2,8 @@
 
 Aplikasi task management sederhana untuk tim, dibuat dengan `Next.js`, `Go (Gin)`, dan `PostgreSQL`. User bisa login, mengelola task, menentukan penanggung jawab, dan bertanya ke chatbot tentang data task.
 
+Video tutorial instalasi dan demo: [TataTugas di YouTube](https://youtu.be/xhwxDGmxwyw)
+
 ## Daftar isi
 
 1. [Fitur](#fitur)
